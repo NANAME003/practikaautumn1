@@ -1,8 +1,4 @@
-const STATUSES ={
-    new: { label: "Новая", className: "bg-amber-50 text-amber-700" },
-    in_progress: { label: "В работе", className: "bg-sky-50 text-sky-700"},
-    done: {label: "Выполнена", className:"bg-emerald-50 text-emerald-700"},
-};
+import StatusBadge from "./StatusBadge";
 
 function RecentRequests({ requests, services, deviceTypes }) {
     if (requests.length === 0) {
@@ -27,9 +23,7 @@ function RecentRequests({ requests, services, deviceTypes }) {
                     {requests.map((request) => {
                         const service = services.find((s) => s.id === request.serviceId);
                         const type = deviceTypes.find((t) => t.id === request.deviceType);
-                        const status = STATUSES[request.status] || {
-                            label: request.status, className: "bg-gray-100 text-gray-700",
-                        };
+                       
 
                         return (
                             <tr key={request.id} className="border-b border-gray-100 last:border-0">
@@ -41,11 +35,7 @@ function RecentRequests({ requests, services, deviceTypes }) {
                                 <td className="py-3 pr-4 text-gray-700">{type ? type.name : "—"}</td>
                                 <td className="py-3 pr-4 text-gray-700">{service ? service.name : "—"}</td>
                                 <td className="py-3 pr-4 text-gray-700">{new Date(request.createdAt).toLocaleDateString("ru-RU")}</td>
-                                <td className="py-3">
-                                    <span className={`rounded-full px-2.5 py-1 text-xs font-medium ${status.className}`}>
-                                        {status.label}
-                                    </span>
-                                </td>
+                                <td className="py-3"><StatusBadge status={request.status} /> </td>
                             </tr>
                         );
                     })}

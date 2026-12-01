@@ -31,19 +31,207 @@
       "text": "Чистка, замена термопасты, ремонт геймпадов"
     }
   ],
-
   "requests": [
-    {"id": "1001","clientName": "Иван Петров","phone": "+373 777 12345","deviceType": "phones","serviceId": 1, "problem": "Разбит экран после падения","status": "done", "createdAt": "2026-11-17"},
-    { "id": "1002", "clientName": "Анна Ковальчук", "phone": "+373 778 23456", "deviceType": "laptops", "serviceId": 5, "problem": "Сильно греется и шумит", "status": "done", "createdAt": "2026-11-18" },
-    { "id": "1003", "clientName": "Сергей Мунтян", "phone": "+373 779 34567", "deviceType": "tv", "serviceId": 9, "problem": "Нет подсветки, звук есть", "status": "in_progress", "createdAt": "2026-11-19" },
-    { "id": "1004", "clientName": "Мария Руссу", "phone": "+373 775 45678", "deviceType": "large", "serviceId": 11, "problem": "Стиральная машина не сливает воду", "status": "in_progress", "createdAt": "2026-11-20" },
-    { "id": "1005", "clientName": "Дмитрий Захаров", "phone": "+373 777 56789", "deviceType": "phones", "serviceId": 2, "problem": "Быстро садится батарея", "status": "new", "createdAt": "2026-11-21" },
-    { "id": "1006", "clientName": "Елена Бондарь", "phone": "+373 778 67890", "deviceType": "consoles", "serviceId": 15, "problem": "Приставка выключается во время игры", "status": "new", "createdAt": "2026-11-22" },
-    { "id": "1007", "clientName": "Олег Сырбу", "phone": "+373 779 78901", "deviceType": "small", "serviceId": 13, "problem": "Кофемашина не греет воду", "status": "new", "createdAt": "2026-11-23" },
-    { "id": "1008", "clientName": "Наталья Гуцу", "phone": "+373 775 89012", "deviceType": "laptops", "serviceId": 7, "problem": "Не загружается Windows", "status": "done", "createdAt": "2026-11-23" }
+    {
+      "id": "1001",
+      "clientName": "Иван Петров",
+      "phone": "+373 777 12345",
+      "deviceType": "phones",
+      "serviceId": "1",
+      "problem": "Разбит экран после падения",
+      "status": "done",
+      "createdAt": "2026-11-17"
+    },
+    {
+      "id": "1002",
+      "clientName": "Анна Ковальчук",
+      "phone": "+373 778 23456",
+      "deviceType": "laptops",
+      "serviceId": "5",
+      "problem": "Сильно греется и шумит",
+      "status": "in_progress",
+      "createdAt": "2026-11-18"
+    },
+    {
+      "id": "1003",
+      "clientName": "Сергей Мунтян",
+      "phone": "+373 779 34567",
+      "deviceType": "tv",
+      "serviceId": "9",
+      "problem": "Нет подсветки, звук есть",
+      "status": "in_progress",
+      "createdAt": "2026-11-19"
+    },
+    {
+      "id": "1004",
+      "clientName": "Мария Руссу",
+      "phone": "+373 775 45678",
+      "deviceType": "large",
+      "serviceId": "11",
+      "problem": "Стиральная машина не сливает воду",
+      "status": "done",
+      "createdAt": "2026-11-20"
+    },
+    {
+      "id": "1005",
+      "clientName": "Дмитрий Захаров",
+      "phone": "+373 777 56789",
+      "deviceType": "phones",
+      "serviceId": "2",
+      "problem": "Быстро садится батарея",
+      "status": "done",
+      "createdAt": "2026-11-21"
+    },
+    {
+      "id": "1006",
+      "clientName": "Елена Бондарь",
+      "phone": "+373 778 67890",
+      "deviceType": "consoles",
+      "serviceId": "15",
+      "problem": "Приставка выключается во время игры",
+      "status": "in_progress",
+      "createdAt": "2026-11-22"
+    },
+    {
+      "id": "1008",
+      "clientName": "Наталья Гуцу",
+      "phone": "+373 775 89012",
+      "deviceType": "laptops",
+      "serviceId": "7",
+      "problem": "Не загружается Windows",
+      "status": "done",
+      "createdAt": "2026-11-23"
+    }
   ],
-
+  "services": [
+    {
+      "id": "1",
+      "deviceType": "phones",
+      "name": "Замена экрана смартфона",
+      "price": 3500,
+      "duration": "1–2 часа",
+      "description": "Установка нового дисплейного модуля, проверка сенсора"
+    },
+    {
+      "id": "2",
+      "deviceType": "phones",
+      "name": "Замена аккумулятора",
+      "price": 1500,
+      "duration": "30 минут",
+      "description": "Новый аккумулятор, калибровка и проверка зарядки"
+    },
+    {
+      "id": "3",
+      "deviceType": "phones",
+      "name": "Ремонт после попадания влаги",
+      "price": 2500,
+      "duration": "1–3 дня",
+      "description": "Разборка, чистка платы от коррозии, диагностика"
+    },
+    {
+      "id": "4",
+      "deviceType": "phones",
+      "name": "Замена разъёма зарядки",
+      "price": 1200,
+      "duration": "1 час",
+      "description": "Замена разъёма USB-C / Lightning"
+    },
+    {
+      "id": "5",
+      "deviceType": "laptops",
+      "name": "Чистка ноутбука от пыли",
+      "price": 1800,
+      "duration": "1 день",
+      "description": "Чистка системы охлаждения, замена термопасты"
+    },
+    {
+      "id": "6",
+      "deviceType": "laptops",
+      "name": "Замена матрицы ноутбука",
+      "price": 4500,
+      "duration": "1–2 дня",
+      "description": "Подбор и установка новой матрицы"
+    },
+    {
+      "id": "7",
+      "deviceType": "laptops",
+      "name": "Установка Windows и программ",
+      "price": 1000,
+      "duration": "2 часа",
+      "description": "Установка ОС, драйверов и базового ПО"
+    },
+    {
+      "id": "8",
+      "deviceType": "laptops",
+      "name": "Замена клавиатуры",
+      "price": 2000,
+      "duration": "1 день",
+      "description": "Замена клавиатуры ноутбука любой модели"
+    },
+    {
+      "id": "9",
+      "deviceType": "tv",
+      "name": "Ремонт подсветки телевизора",
+      "price": 4000,
+      "duration": "2–3 дня",
+      "description": "Замена светодиодных линеек подсветки"
+    },
+    {
+      "id": "10",
+      "deviceType": "tv",
+      "name": "Ремонт блока питания ТВ",
+      "price": 3000,
+      "duration": "1–2 дня",
+      "description": "Диагностика и ремонт блока питания"
+    },
+    {
+      "id": "11",
+      "deviceType": "large",
+      "name": "Ремонт стиральной машины",
+      "price": 2500,
+      "duration": "1 день",
+      "description": "Замена насоса, ТЭНа, подшипников, выезд мастера"
+    },
+    {
+      "id": "12",
+      "deviceType": "large",
+      "name": "Ремонт холодильника",
+      "price": 3000,
+      "duration": "1–2 дня",
+      "description": "Заправка фреоном, замена термостата"
+    },
+    {
+      "id": "13",
+      "deviceType": "small",
+      "name": "Чистка и ремонт кофемашины",
+      "price": 2200,
+      "duration": "2–3 дня",
+      "description": "Удаление накипи, замена уплотнителей"
+    },
+    {
+      "id": "14",
+      "deviceType": "small",
+      "name": "Ремонт пылесоса",
+      "price": 1500,
+      "duration": "1–2 дня",
+      "description": "Замена двигателя, щёток, ремонт шнура"
+    },
+    {
+      "id": "15",
+      "deviceType": "consoles",
+      "name": "Чистка игровой приставки",
+      "price": 2000,
+      "duration": "1 день",
+      "description": "Чистка от пыли, замена термопасты"
+    },
+    {
+      "id": "16",
+      "deviceType": "consoles",
+      "name": "Ремонт геймпада",
+      "price": 1000,
+      "duration": "1 день",
+      "description": "Замена стиков, кнопок, исправление дрифта"
+    }
+  ],
   "$schema": "./node_modules/json-server/schema.json"
-
- 
 }

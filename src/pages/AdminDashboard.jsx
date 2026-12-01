@@ -100,7 +100,7 @@ function AdminDashboard() {
 
                 <h2 className="mb-3 mt-8 text-sm font-medium text-gray-500">Справочник</h2>
                 <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                    <StatCard icon={Wrench} label="Услуг в каталоге" value={services.length} hint="в public/services.json" />
+                    <StatCard icon={Wrench} label="Услуг в каталоге" value={services.length} hint="в db.json" />
                     <StatCard icon={Smartphone} label="Видов техники" value={deviceTypes.length} hint="В db.json" />
                     <StatCard icon={Banknote} label="Средняя цена услуги " value={`${averagePrice.toLocaleString("ru-RU")}₽`} hint ="по всем услугам каталога" />
                 </div>

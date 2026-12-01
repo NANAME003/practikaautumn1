@@ -8,7 +8,7 @@ function useServices() {
     const [error, setError] = useState("");
 
     useEffect(() => {
-        fetch("/services.json")
+        fetch("http://localhost:3001/services")
         .then((response) => {
             if (!response.ok) {
                 throw new Error("Ошибка сервера: " + response.status);

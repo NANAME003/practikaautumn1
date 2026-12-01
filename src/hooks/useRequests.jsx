@@ -24,7 +24,7 @@ function useRequests() {
             setLoading(false);
         });
     }, []);
-    return {requests,loading,error};
+    return {requests,loading,error, setRequests};
 }
 
 
