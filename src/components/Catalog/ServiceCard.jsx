@@ -1,12 +1,12 @@
 import { Link } from "react-router";
 import DeviceIcon from "../DeviceTypes/DeviceIcon.jsx";
 
-// Карточка одной услуги в каталоге.
-// deviceTypeName — название вида техники (например «Ноутбуки и ПК»),
-// его подставляет ServiceGrid по id из справочника deviceTypes.
-function ServiceCard({ id, name, price, duration, description, deviceType, deviceTypeName }) {
+function ServiceCard({ id, name, price, duration, description, deviceType, deviceTypeName, image }) {
   return (
     <div className="flex w-full min-w-0 flex-col rounded-2xl border border-gray-200 bg-white p-5">
+      {image && (
+        <img src={image} alt={name} className="mb-4 h-40 w-full rounded-xl object-cover" />
+      )}
       <div className="flex items-center gap-3">
         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-900">
           <DeviceIcon type={deviceType} className="h-6 w-6" />

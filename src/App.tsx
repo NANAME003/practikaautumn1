@@ -10,6 +10,8 @@ import AdminLayout from "./layouts/AdminLayout.jsx";
 import AdminDeviceTypes from "./pages/AdminDeviceTypes.jsx";
 import AdminRequests from "./pages/AdminRequests.jsx";
 import AdminServicesCreate from "./pages/AdminServiceCreate";
+import AdminServicesEdit from "./pages/AdminServicesEdit.jsx";
+import AdminServices from "./pages/AdminServices.jsx";
 
 
 function App() {
@@ -27,8 +29,9 @@ function App() {
       <Route path="/admin" element={<AdminLayout />}>
         <Route index element={<AdminDashboard />} />
          <Route path="requests" element={<AdminRequests />} />
-         <Route path="services" element={<StubPage title="Услуги" stage={5}/>} />
+         <Route path="services" element={<AdminServices />} />
          <Route path="services/new" element={<AdminServicesCreate />} />
+         <Route path="services/:id/edit" element={<AdminServicesEdit />} />
          <Route path="devices" element={<AdminDeviceTypes />} />
       </Route>
       </Routes>
