@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import Brand from "../Header/Brands.jsx";
 
 
@@ -49,8 +50,8 @@ function Footer() {
                       <ul className="mt-4 space-y-3">
                         {column.links.map((link)=>(
                           <li key={link.label}>
-                            <a href={link.path} className="text-sm text-gray-600 transition-colors hover:text-gray-950">{link.label}
-                              </a>
+                            <Link to={link.path} className="text-sm text-gray-600 transition-colors hover:text-gray-950">{link.label}
+                              </Link>
                           </li>
                         ))}
                       </ul>

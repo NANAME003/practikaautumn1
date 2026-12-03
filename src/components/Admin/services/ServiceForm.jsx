@@ -35,8 +35,11 @@ function validate(values) {
         errors.duration = "Укажите срок выполнения";
     }
 
-    if (values.description.trim().length < 10) {
+    const description = values.description.trim();
+    if (description === "") {
         errors.description = "Опишите услугу";
+    } else if (description.length < 10) {
+        errors.description = "Описание должно быть не короче 10 символов";
     }
 
     return errors;

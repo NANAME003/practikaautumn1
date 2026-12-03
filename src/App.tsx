@@ -3,7 +3,7 @@ import HomePage from "./pages/HomePage";
 import {Routes,Route} from "react-router";
 import ServicesPage from "./pages/ServicesPage.jsx";
 import AdminDashboard from "./pages/admin/AdminDashboard.jsx";
-import LoginPage from "./pages/LoginPage.jsx";
+import NotFoundPage from "./pages/NotFoundPage.jsx";
 import StubPage from "./pages/StubPage.jsx";
 import AdminLayout from "./layouts/AdminLayout.jsx";
 import AdminDeviceTypes from "./pages/admin/AdminDeviceTypes.jsx";
@@ -21,7 +21,9 @@ function App() {
         <Route path="/services" element={<ServicesPage />} />
         <Route path="/request" element={<StubPage title="Заявка на ремонт" stage={3} />} />
         <Route path="/status" element={<StubPage title="Статус ремонта" stage={4} />} />
-        <Route path="/login" element={<LoginPage />} />
+        <Route path="/login" element={<StubPage title="Вход для администратора" stage={5} />} />
+        {/* Любой неизвестный адрес → страница 404 */}
+        <Route path="*" element={<NotFoundPage />} />
       </Route>
 
       <Route path="/admin" element={<AdminLayout />}>
@@ -31,6 +33,7 @@ function App() {
          <Route path="services/new" element={<AdminServiceCreate />} />
          <Route path="services/:id/edit" element={<AdminServiceEdit />} />
          <Route path="devices" element={<AdminDeviceTypes />} />
+         <Route path="*" element={<NotFoundPage />} />
       </Route>
       </Routes>
   );

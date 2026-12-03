@@ -5,7 +5,11 @@ import adminMenu from "../../../data/adminMenu.js";
 
 function AdminHeader () {
     const {pathname} = useLocation();
-    const current = adminMenu.find((item) => item.path === pathname);
+    // "/admin" — только точное совпадение, остальные разделы — по началу адреса
+    // (чтобы на /admin/services/new тоже было написано «Услуги»)
+    const current = adminMenu.find((item) =>
+        item.path === "/admin" ? pathname === "/admin" : pathname.startsWith(item.path)
+    );
 
     return (
         <header className=" flex h-16 items-center justify-between border-b border-gray-200 px-6">

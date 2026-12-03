@@ -100,7 +100,7 @@ function AdminRequests() {
         return b.createdAt.localeCompare(a.createdAt) || b.id.localeCompare(a.id);
     });
     
-    const selected = findById(requests, selectedId);
+    const selected = findById(visible, selectedId);   // только среди показанных фильтром
 
     return (
         <section>

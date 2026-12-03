@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
 import {SlidersHorizontal} from "lucide-react";
 import FilterPanel from "../components/Catalog/FilterPanel.jsx";
@@ -13,12 +13,27 @@ const PRICE_LIMIT = 10000;
 
 
 function ServicesPage() {
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const {services, loading, error } = useServices();
   const {deviceTypes, loading: typesLoading, error:typesError} = useDeviceTypes();
-  const [deviceType, setDeviceType] = useState(searchParams.get("type") ?? "");
+  // Вид техники хранится в адресе (?type=...), а не в состоянии:
+  // так фильтр всегда совпадает с адресом и работает кнопка «Назад»
+  const deviceType = searchParams.get("type") ?? "";
+  function setDeviceType(value) {
+    const next = new URLSearchParams(searchParams);   // остальные параметры (?q=) оставляем
+    if (value) next.set("type", value); else next.delete("type");
+    setSearchParams(next);
+  }
+
+  // Текст поиска — в состоянии, чтобы при быстром наборе не терялись буквы.
+  // Из адреса (?q=...) берём его только когда он меняется: например, после поиска в шапке
+  const urlQuery = searchParams.get("q") ?? "";
+  const [query, setQuery] = useState(urlQuery);
+  useEffect(() => {
+    setQuery(urlQuery);
+  }, [urlQuery]);
+
   const [maxPrice, setMaxPrice] = useState(PRICE_LIMIT);
-  const [query, setQuery] = useState("");
   const [sort, setSort] = useState("name");
   const [showFilters, setShowFilters]= useState(false);
   const activeType = deviceTypes.some((t) => t.id === deviceType) ? deviceType : "";
@@ -40,9 +55,9 @@ function ServicesPage() {
   });
 
   function reset() {
-    setDeviceType("");
-    setMaxPrice(PRICE_LIMIT);
+    setSearchParams({});          // убираем и вид техники, и поиск из адреса
     setQuery("");
+    setMaxPrice(PRICE_LIMIT);
     setSort("name");
   }
 
