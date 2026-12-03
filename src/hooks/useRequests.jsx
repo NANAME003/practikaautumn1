@@ -1,6 +1,7 @@
 import { useEffect, useState} from "react";
+import { requestsApi} from "../api/requests.js";
 
-const API_URL = "http://localhost:3001/requests";
+
 
 function useRequests() {
     const [requests,setRequests] = useState([]);
@@ -8,13 +9,7 @@ function useRequests() {
     const [error,setError] = useState("");
 
     useEffect(() => {
-        fetch(API_URL)
-        .then((response) => {
-            if (!response.ok) {
-                throw new Error("Ошибка сервера: " + response.status);
-            }
-            return response.json();
-        })
+        requestsApi.getAll()
         .then((data) => {
             setRequests(data);
             setLoading(false);

@@ -7,8 +7,7 @@ import useRequests from "../hooks/useRequests";
 import useServices from "../hooks/useServices";
 import useDeviceTypes from "../hooks/useDeviceTypes";
 import RequestsFilters from "../components/Admin/RequestsFilters";
-
-const API_URL = "http://localhost:3001/requests";
+import { requestsApi } from "../api/requests.js";
 
 
 
@@ -28,13 +27,7 @@ function AdminRequests() {
         setSaving(true);
         setActionError("");
         try{
-            const res= await fetch(`${API_URL}/${id}`, {
-                method: "PATCH",
-                headers: {"Content-Type" : "application/json"},
-                body: JSON.stringify({status: newStatus}),
-            });
-            if (!res.ok) throw new Error("Ошибка сервера: " + res.status);
-            const updated = await res.json();
+          const updated = await requestsApi.changeStatus(id,newStatus);
             setRequests(requests.map((r) => (r.id === updated.id ? updated : r)));
         } catch (err) {
             setActionError("Не удалось изменить статус. " + err.message);
@@ -49,8 +42,7 @@ function AdminRequests() {
         setSaving(true);
         setActionError("");
         try {
-            const res = await fetch(`${API_URL}/${request.id}`, {method: "DELETE"});
-            if(!res.ok) throw new Error("Ошибка сервера: " + res.status);
+            await requestsApi.remove(request.id);
             setRequests(requests.filter((r) => r.id !== request.id));
             setSelectedId(null);
         } catch (err) {

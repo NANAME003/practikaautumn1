@@ -1,6 +1,7 @@
 import {useEffect, useState } from "react";
+import { deviceTypesApi} from "../api/deviceTypes.js";
 
-const API_URL = "http://localhost:3001/deviceTypes";
+
 
 function useDeviceTypes() {
     const [deviceTypes, setDeviceTypes] = useState([]);
@@ -8,13 +9,7 @@ function useDeviceTypes() {
     const [error, setError] = useState("");
 
     useEffect(() => {
-        fetch(API_URL)
-        .then((response) => {
-            if (!response.ok) {
-                throw new Error("Ошибка сервера: " + response.status);
-            }
-            return response.json();
-        })
+        deviceTypesApi.getAll()
         .then((data) => {
             setDeviceTypes(data);
             setLoading(false);

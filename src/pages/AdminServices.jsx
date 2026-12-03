@@ -5,8 +5,8 @@ import AdminPageHeader from "../components/Admin/AdminPageHeader.jsx";
 import useServices from "../hooks/useServices.jsx";
 import useDeviceTypes from "../hooks/useDeviceTypes.jsx";
 import useRequests from "../hooks/useRequests.jsx";
+import {servicesApi} from "../api/services.js";
 
-const API_URL = "http://localhost:3001/services";
 
 function AdminServices() {
     const {services, setServices, loading ,error} = useServices();
@@ -27,8 +27,7 @@ function AdminServices() {
 
         setDeletingId(service.id);
         try{
-            const res = await fetch(`${API_URL}/${service.id}`,{method: "DELETE"});
-            if (!res.ok) throw new Error("Ошибка сервера: " + res.status);
+            await servicesApi.remove(service.id)
             setServices(services.filter((s) => s.id !== service.id));
         } catch (err) {
             setActionError("Не удалось удалить услугу. " + err.message);

@@ -3,8 +3,8 @@ import {Link} from "react-router";
 import AdminPageHeader from "../components/Admin/AdminPageHeader";
 import ServiceForm from "../components/Admin/ServiceForm";
 import useDeviceTypes from "../hooks/useDeviceTypes";
+import {servicesApi} from "../api/services.js";
 
-const API_URL = "http://localhost:3001/services";
 
 function AdminServiceCreate() {
     const {deviceTypes} = useDeviceTypes();
@@ -18,13 +18,7 @@ function AdminServiceCreate() {
         setError("");
         setSaved(null);
         try{
-            const res = await fetch(API_URL,{
-                method: "POST",
-                headers: {"Content-Type" : "application/json"},
-                body: JSON.stringify(data),
-            });
-            if (!res.ok) throw new Error("Ошибка сервера: " + res.status);
-            const created = await res.json();
+            const created = await servicesApi.create(data);
             setSaved(created);
             setFormKey(formKey + 1);
         } catch (err) {

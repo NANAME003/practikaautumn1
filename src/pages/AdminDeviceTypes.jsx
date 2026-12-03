@@ -3,8 +3,7 @@ import {Plus} from "lucide-react";
 import AdminPageHeader from "../components/Admin/AdminPageHeader";
 import DeviceTypesTable from "../components/Admin/DeviceTypesTable";
 import DeviceTypeForm from "../components/Admin/DeviceTypeForm";
-
-const API_URL = "http://localhost:3001/deviceTypes";
+import { deviceTypesApi } from "../api/deviceTypes";
 
 function AdminDeviceTypes() {
     const [items, setItems] = useState([]);
@@ -12,11 +11,7 @@ function AdminDeviceTypes() {
     const [error,setError] = useState("");
 
     useEffect(() => {
-        fetch(API_URL)
-        .then((res) => {
-            if (!res.ok) throw new Error("Ошибка загрузки");
-            return res.json();
-        })
+        deviceTypesApi.getAll()
         .then((data) => setItems(data))
         .catch(() => setError("Не удалось загрузить виды техники."));
     },[]);
@@ -32,8 +27,7 @@ function AdminDeviceTypes() {
     async function handleDelete(item){
         if (!window.confirm(`Удалить «${item.name}»?`)) return;
         try {
-            const res= await fetch(`${API_URL}/${item.id}`, {method: "DELETE"});
-            if (!res.ok) throw new Error();
+        await deviceTypesApi.remove(item.id);
         setItems(items.filter((i) => i.id !== item.id));
         } catch {
             setError("Не удалось удалить запись");
@@ -43,13 +37,9 @@ function AdminDeviceTypes() {
     async function handleSave(data) {
         const isNew = editing.id === "";
         try {
-            const res = await fetch(isNew ? API_URL : `${API_URL}/${editing.id}`,{
-                method : isNew ? "POST" : "PATCH",
-                headers: {"Content-Type" : "application/json"},
-                body: JSON.stringify(data),
-            });
-            if (!res.ok) throw new Error();
-            const saved = await res.json();
+            const saved = isNew
+            ? await deviceTypesApi.create(data)
+            : await deviceTypesApi.update(editing.id, data); 
             setItems(isNew 
                 ? [...items, saved]
                 : items.map((i) => (i.id === saved.id ? saved : i )));

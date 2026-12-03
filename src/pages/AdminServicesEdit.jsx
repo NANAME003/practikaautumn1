@@ -3,8 +3,8 @@ import {Link, useNavigate, useParams} from "react-router";
 import AdminPageHeader from "../components/Admin/AdminPageHeader.jsx";
 import ServiceForm from "../components/Admin/ServiceForm.jsx";
 import useDeviceTypes from "../hooks/useDeviceTypes.jsx";
+import {servicesApi} from "../api/services.js" 
 
-const API_URL = "http://localhost:3001/services";
 
 function AdminServicesEdit() {
     const { id } = useParams();
@@ -17,12 +17,7 @@ function AdminServicesEdit() {
     const [saveError, setSaveError] = useState("");
 
     useEffect(() => {
-        fetch(`${API_URL}/${id}`)
-        .then((res) => {
-            if (res.status === 404) throw new Error("Услуга не найдена");
-            if (!res.ok) throw new Error("Ошибка сервера: " + res.status);
-            return res.json();
-        })
+        servicesApi.getById(id)
         .then((data) => setService(data))
         .catch((err) => setLoadError(err.message))
         .finally(() => setLoading(false));
@@ -32,12 +27,7 @@ function AdminServicesEdit() {
         setSaving(true);
         setSaveError("");
         try {
-            const res = await fetch(`${API_URL}/${id}`, {
-                method: "PATCH",
-                headers: { "Content-Type" : "application/json"},
-                body: JSON.stringify(data),
-            });
-            if (!res.ok) throw new Error("Ошибка сервера:" + res.status);
+            await servicesApi.update(id,data);
             navigate("/admin/services");
         } catch (err) {
             setSaveError("Не удалось сохранить изменения. " + err.message);
