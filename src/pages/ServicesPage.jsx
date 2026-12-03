@@ -7,7 +7,7 @@ import CatalogToolbar from "../components/Catalog/CatalogToolbar.jsx";
 import useServices from "../hooks/useServices.jsx";
 import useDeviceTypes from "../hooks/useDeviceTypes.jsx";
 
-const PRICE_LIMIT = 5000;
+const PRICE_LIMIT = 10000;
 
 
 function ServicesPage() {

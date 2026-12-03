@@ -77,14 +77,7 @@ function AdminRequests() {
         return service ? service.price : 0;
     }
 
-    const filters = [
-        {value: "", label: "Все", count:requests.length},
-        ...Object.keys(STATUSES).map((key) => ({
-            value: key, 
-            label:STATUSES[key].label,
-            count: requests.filter((r) => r.status === key).length,
-        })),
-    ];
+    
 
     const search = query.trim().toLowerCase();
     const base = requests
@@ -149,7 +142,7 @@ function AdminRequests() {
                     services={services}
                     deviceTypes={deviceTypes}
                     selectedId={selectedId}
-                    onSelect={setSelectedId}
+                    onSelect={selectRequest}
                     />
                     <RequestDetails
                     request={selected}

@@ -25,7 +25,7 @@ function useServices() {
         });
     }, []);
 
-    return { services, loading, error };
+    return { services, loading, error, setServices };
 }
 
 export default useServices;

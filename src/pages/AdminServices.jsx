@@ -1,12 +1,41 @@
 import {Link} from "react-router";
-import { Plus, Pencil} from "lucide-react";
+import { useState } from "react";
+import { Plus, Pencil, Trash2} from "lucide-react";
 import AdminPageHeader from "../components/Admin/AdminPageHeader.jsx";
 import useServices from "../hooks/useServices.jsx";
 import useDeviceTypes from "../hooks/useDeviceTypes.jsx";
+import useRequests from "../hooks/useRequests.jsx";
+
+const API_URL = "http://localhost:3001/services";
 
 function AdminServices() {
-    const {services, loading,error} = useServices();
+    const {services, setServices, loading ,error} = useServices();
     const {deviceTypes} = useDeviceTypes();
+    const {requests} = useRequests();
+    const [deletingId, setDeletingId] = useState(null);
+    const [actionError, setActionError] = useState("");
+
+    async function handleDelete(service) {
+        setActionError("");
+
+        const used = requests.filter((r)=> r.serviceId === service.id).length;
+        if (used > 0) {
+            setActionError(`Нельзя удалить «${service.name}»: на эту услугу есть заявки (${used}).`);
+            return;
+        }
+        if (!window.confirm(`Удалить услугу «${service.name}»?`)) return;
+
+        setDeletingId(service.id);
+        try{
+            const res = await fetch(`${API_URL}/${service.id}`,{method: "DELETE"});
+            if (!res.ok) throw new Error("Ошибка сервера: " + res.status);
+            setServices(services.filter((s) => s.id !== service.id));
+        } catch (err) {
+            setActionError("Не удалось удалить услугу. " + err.message);
+        } finally {
+            setDeletingId(null);
+        }
+    }
 
     return (
         <section>
@@ -19,6 +48,12 @@ function AdminServices() {
 
             {loading && <p className="text-gray-500">Загрузка...</p>}
             {error && <p className="text-red-600">Не удалось загрузить услуги.Запущен ли сервер?</p>}
+
+            {actionError && (
+                <p className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                    {actionError}
+                </p>
+            )}
 
             {!loading && !error && (
                 <div className="overflow-x-auto rounded-2xl border border-gray-300 bg-white shadow-sm">
@@ -46,11 +81,19 @@ function AdminServices() {
                                         </td>
                                         <td className="px-4 py-3 text-gray-700">{type ? type.name : "-"}</td>
                                         <td className="px-4 py-3 text-right text-gray-900">{s.price.toLocaleString("ru-RU")} ₽</td>
-                                        <td className="px-4 py-3 text-right">
+                                        <td className="px-4 py-3 ">
+                                            <div className="flex justify-end gap-2">
                                             <Link to={`/admin/services/${s.id}/edit`}
                                             className="inline-flex items-center gap-1.5 rounded-lg border border-gray-300 px-3 py-1.5 text-xs text-gray-700 transition-colors hover:border-emerald-700 hover:text-emerald-900">
                                                 <Pencil className="h-3.5 w-3.5" /> Изменить
                                             </Link>
+                                            <button type="button"
+                                            onClick={() => handleDelete(s)}
+                                            disabled={deletingId === s.id}
+                                            className="inline-flex items-center gap-1.5 rounded-lg border border-gray-300 px-3 py-1.5 text-xs text-red-600 transition-colors hover:border-red-500 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50">
+                                                <Trash2 className="h-3.5 w-3.5" /> {deletingId === s.id ? "Удаление..." : "Удалить"}
+                                            </button>
+                                            </div>
                                         </td>
                                     </tr>
                                 );
