@@ -1,11 +1,15 @@
 import {Link} from "react-router";
 import { useState } from "react";
 import { Plus, Pencil, Trash2} from "lucide-react";
-import AdminPageHeader from "../components/Admin/AdminPageHeader.jsx";
-import useServices from "../hooks/useServices.jsx";
-import useDeviceTypes from "../hooks/useDeviceTypes.jsx";
-import useRequests from "../hooks/useRequests.jsx";
-import {servicesApi} from "../api/services.js";
+import AdminPageHeader from "../../components/Admin/common/AdminPageHeader.jsx";
+import useServices from "../../hooks/useServices.jsx";
+import useDeviceTypes from "../../hooks/useDeviceTypes.jsx";
+import useRequests from "../../hooks/useRequests.jsx";
+import { servicesApi } from "../../api/services.js";
+import Alert from "../../components/ui/Alert.jsx";
+import Loading from "../../components/ui/Loading.jsx";
+import { formatPrice } from "../../utils/format.js";
+import { findById } from "../../utils/lookup.js";
 
 
 function AdminServices() {
@@ -45,14 +49,9 @@ function AdminServices() {
                 </Link>
             </AdminPageHeader>
 
-            {loading && <p className="text-gray-500">Загрузка...</p>}
-            {error && <p className="text-red-600">Не удалось загрузить услуги.Запущен ли сервер?</p>}
-
-            {actionError && (
-                <p className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-                    {actionError}
-                </p>
-            )}
+            {loading && <Loading />}
+            {error && <Alert>Не удалось загрузить услуги. {error}</Alert>}
+            {actionError && <Alert className="mb-4">{actionError}</Alert>}
 
             {!loading && !error && (
                 <div className="overflow-x-auto rounded-2xl border border-gray-300 bg-white shadow-sm">
@@ -67,7 +66,7 @@ function AdminServices() {
                         </thead>
                         <tbody>
                             {services.map((s) => {
-                                const type = deviceTypes.find((t) => t.id === s.deviceType);
+                                const type = findById(deviceTypes, s.deviceType);
                                 return (
                                     <tr key={s.id} className="border-t border-gray-100 transition-colors hover:bg-stone-50">
                                         <td className="px-4 py-3">
@@ -79,7 +78,7 @@ function AdminServices() {
                                             </div>
                                         </td>
                                         <td className="px-4 py-3 text-gray-700">{type ? type.name : "-"}</td>
-                                        <td className="px-4 py-3 text-right text-gray-900">{s.price.toLocaleString("ru-RU")} ₽</td>
+                                        <td className="px-4 py-3 text-right text-gray-900">{formatPrice(s.price)}</td>
                                         <td className="px-4 py-3 ">
                                             <div className="flex justify-end gap-2">
                                             <Link to={`/admin/services/${s.id}/edit`}

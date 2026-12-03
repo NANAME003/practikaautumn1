@@ -1,6 +1,8 @@
+import { findById } from "../../../utils/lookup.js";
+import { formatPrice } from "../../../utils/format.js";
 import {X, Trash2} from "lucide-react";
-import StatusBadge from "./StatusBadge";
-import {ACTIONS} from "../../data/requestStatuses";
+import StatusBadge from "../common/StatusBadge";
+import {ACTIONS} from "../../../data/requestStatuses";
 
 function RequestDetails({request, services, deviceTypes, onClose, onChangeStatus, onDelete,saving, actionError}) {
     if(!request) {
@@ -11,8 +13,8 @@ function RequestDetails({request, services, deviceTypes, onClose, onChangeStatus
         );
     }
 
-    const service = services.find((s) => s.id === request.serviceId);
-    const type = deviceTypes.find((t) => t.id === request.deviceType);
+    const service = findById(services, request.serviceId);
+    const type = findById(deviceTypes, request.deviceType);
     const actions = ACTIONS[request.status] || [];
 
     const rows = [
@@ -54,7 +56,7 @@ function RequestDetails({request, services, deviceTypes, onClose, onChangeStatus
             <div className="mt-5 flex items-center justify-between border-t border-gray-200 pt-4">
                 <span className="text-sm text-gray-500">Стоимость</span>
                 <span className="text-xl font-semibold text-gray-900">
-                    {service ? `${service.price.toLocaleString("ru-RU")} ₽`: "-"}
+                    {service ? formatPrice(service.price): "-"}
                 </span>
             </div>
 

@@ -1,26 +1,10 @@
-import { useEffect, useState} from "react";
-import { requestsApi} from "../api/requests.js";
+import useFetch from "./useFetch.js";
+import { requestsApi } from "../api/requests.js";
 
-
-
+// Загружает список заявок с сервера
 function useRequests() {
-    const [requests,setRequests] = useState([]);
-    const [loading,setLoading] = useState(true);
-    const [error,setError] = useState("");
-
-    useEffect(() => {
-        requestsApi.getAll()
-        .then((data) => {
-            setRequests(data);
-            setLoading(false);
-        })
-        .catch((err) => {
-            setError(err.message);
-            setLoading(false);
-        });
-    }, []);
-    return {requests,loading,error, setRequests};
+    const { data, setData, loading, error } = useFetch(requestsApi.getAll);
+    return { requests: data || [], setRequests: setData, loading, error };
 }
-
 
 export default useRequests;

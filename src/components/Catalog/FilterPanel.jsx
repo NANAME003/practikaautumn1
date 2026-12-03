@@ -1,3 +1,4 @@
+import { formatPrice } from "../../utils/format.js";
 // Панель фильтров каталога услуг.
 // options — список видов техники [{id, name}], selected — id выбранного вида ("" = все).
 function FilterPanel({ options, selected, onSelectedChange, maxPrice, onMaxPriceChange, onReset, priceLimit }) {
@@ -22,7 +23,7 @@ function FilterPanel({ options, selected, onSelectedChange, maxPrice, onMaxPrice
                 ))}
             </div>
             <h3 className="mt-5 text-sm font-medium text-gray-700">
-                Цена до: {maxPrice.toLocaleString("ru-RU")} ₽
+                Цена до: {formatPrice(maxPrice)}
             </h3>
             <input
                 type="range"

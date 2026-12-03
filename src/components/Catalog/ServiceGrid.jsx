@@ -1,9 +1,10 @@
+import { findById } from "../../utils/lookup.js";
 import ServiceCard from "./ServiceCard.jsx";
 
 
 // Находит название вида техники по его id ("phones" → "Смартфоны и планшеты")
 function getDeviceTypeName(deviceTypes, id) {
-    const found = deviceTypes.find((type) => type.id === id);
+    const found = findById(deviceTypes, id);
     return found ? found.name : "";
 }
 

@@ -1,4 +1,4 @@
-import STATUSES from "../../data/requestStatuses.js";
+import STATUSES from "../../../data/requestStatuses.js";
 
 function StatusBadge({ status }) {
     const item = STATUSES[status] || {label: status, className: "bg-gray-100 text-gray-700"};

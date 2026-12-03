@@ -1,3 +1,4 @@
+import { formatPrice } from "../../utils/format.js";
 import { Link } from "react-router";
 import DeviceIcon from "../DeviceTypes/DeviceIcon.jsx";
 
@@ -18,7 +19,7 @@ function ServiceCard({ id, name, price, duration, description, deviceType, devic
 
       <div className="mt-auto flex  flex-wrap items-center justify-between gap-2 pt-4">
         <span className="text-base font-medium text-gray-900">
-          от {price.toLocaleString("ru-RU")} ₽
+          от {formatPrice(price)}
         </span>
         <span className="text-xs text-gray-500">Срок: {duration}</span>
       </div>

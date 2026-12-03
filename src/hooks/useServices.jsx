@@ -1,24 +1,10 @@
-import { useEffect, useState } from "react";
-import { servicesApi} from "../api/services.js";
+import useFetch from "./useFetch.js";
+import { servicesApi } from "../api/services.js";
 
+// Загружает список услуг с сервера
 function useServices() {
-    const [services, setServices] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState("");
-
-    useEffect(() => {
-        servicesApi.getAll()
-        .then((data) => {
-            setServices(data);
-            setLoading(false);
-        })
-        .catch((err) => {
-            setError(err.message);
-            setLoading(false);
-        });
-    }, []);
-
-    return { services, loading, error, setServices };
+    const { data, setData, loading, error } = useFetch(servicesApi.getAll);
+    return { services: data || [], setServices: setData, loading, error };
 }
 
 export default useServices;

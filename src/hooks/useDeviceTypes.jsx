@@ -1,26 +1,10 @@
-import {useEffect, useState } from "react";
-import { deviceTypesApi} from "../api/deviceTypes.js";
+import useFetch from "./useFetch.js";
+import { deviceTypesApi } from "../api/deviceTypes.js";
 
-
-
+// Загружает справочник видов техники с сервера
 function useDeviceTypes() {
-    const [deviceTypes, setDeviceTypes] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState("");
-
-    useEffect(() => {
-        deviceTypesApi.getAll()
-        .then((data) => {
-            setDeviceTypes(data);
-            setLoading(false);
-        })
-        .catch((err) => {
-            setError(err.message);
-            setLoading(false);
-        });
-    },[]);
-
-    return {deviceTypes, loading, error};
+    const { data, setData, loading, error } = useFetch(deviceTypesApi.getAll);
+    return { deviceTypes: data || [], setDeviceTypes: setData, loading, error };
 }
 
 export default useDeviceTypes;

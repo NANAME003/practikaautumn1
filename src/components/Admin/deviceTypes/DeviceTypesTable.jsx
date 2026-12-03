@@ -1,4 +1,4 @@
-import DeviceIcon from "../DeviceTypes/DeviceIcon.jsx";
+import DeviceIcon from "../../DeviceTypes/DeviceIcon.jsx";
 import RowActions from "./RowActions.jsx";
 
 function DeviceTypesTable ({items, onEdit, onDelete}) {

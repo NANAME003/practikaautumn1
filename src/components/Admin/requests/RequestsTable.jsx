@@ -1,4 +1,6 @@
-import StatusBadge from "./StatusBadge";
+import { findById } from "../../../utils/lookup.js";
+import { formatPrice } from "../../../utils/format.js";
+import StatusBadge from "../common/StatusBadge";
 
 function RequestsTable({ requests, services, deviceTypes, selectedId, onSelect}) {
     if(requests.length === 0) {
@@ -24,8 +26,8 @@ function RequestsTable({ requests, services, deviceTypes, selectedId, onSelect})
                 </thead>
                 <tbody className="divide-y divide-gray-100">
                     {requests.map((request) => {
-                        const service = services.find((s) => s.id === request.serviceId);
-                        const type = deviceTypes.find((t) => t.id === request.deviceType);
+                        const service = findById(services, request.serviceId);
+                        const type = findById(deviceTypes, request.deviceType);
                         const isSelected = request.id === selectedId;
 
                         return (
@@ -43,7 +45,7 @@ function RequestsTable({ requests, services, deviceTypes, selectedId, onSelect})
                                     {new Date(request.createdAt).toLocaleDateString("ru-RU")}
                                 </td>
                                 <td className="whitespace-nowrap px-4 py-3 text-right font-medium text-gray-900">
-                                    {service ? `${service.price.toLocaleString("ru-RU")} ₽`: "-"}
+                                    {service ? formatPrice(service.price): "-"}
                                 </td>
                                 <td className="px-4 py-3"><StatusBadge status={request.status} /></td>
                             </tr>

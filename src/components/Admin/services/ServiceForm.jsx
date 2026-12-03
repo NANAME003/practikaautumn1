@@ -1,7 +1,9 @@
+import { findById } from "../../../utils/lookup.js";
 import {Link} from "react-router";
 import {useState} from "react";
 import { Save,RotateCcw, Loader2 } from "lucide-react";
-import ServiceCard from "../Catalog/ServiceCard.jsx";
+import ServiceCard from "../../Catalog/ServiceCard.jsx";
+import Alert from "../../ui/Alert.jsx";
 import ImagePicker from "./ImagePicker.jsx";
 
 const EMPTY = {name: "", deviceType: "",price: "", duration: "", description: "", image: ""};
@@ -74,16 +76,14 @@ function ServiceForm({deviceTypes, onSubmit, initial = EMPTY, saving = false }) 
             ? "border-red-500 focus:border-red-600 focus:ring-red-100" 
             : "border-gray-300 focus:border-emerald-700 focus:ring-emerald-100"}`;
     }
-    const type = deviceTypes.find((t) => t.id === form.deviceType );
+    const type = findById(deviceTypes, form.deviceType);
     const errorCount = Object.values(errors).filter((msg) => msg).length;
 
     return (
         <div className=" grid items-start gap-6 lg:grid-cols-[1fr_300px]">
         <form onSubmit={handleSubmit} noValidate className="space-y-5 rounded-2xl border border-gray-300 bg-white p-6 shadow-sm">
             {errorCount > 0 && (
-                <p className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-                    Проверьте форму: ошибок - {errorCount}
-                </p>
+                <Alert>Проверьте форму: ошибок — {errorCount}</Alert>
             )}
             <div>
                 <label htmlFor="name" className="block text-sm font-medium text-gray-700">Название услуги</label>

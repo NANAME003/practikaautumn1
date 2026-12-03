@@ -1,5 +1,5 @@
 import { NavLink } from "react-router";
-import adminMenu from "../../data/adminMenu.js";
+import adminMenu from "../../../data/adminMenu.js";
 
 function AdminSidebar() {
     return (

@@ -1,28 +1,26 @@
-import Layout from "./layouts/layouts.jsx";
+import MainLayout from "./layouts/MainLayout.jsx";
 import HomePage from "./pages/HomePage";
 import {Routes,Route} from "react-router";
 import ServicesPage from "./pages/ServicesPage.jsx";
-import AdminDashboard from "./pages/AdminDashboard.jsx";
-import CartPage from "./pages/CartPage.jsx";
+import AdminDashboard from "./pages/admin/AdminDashboard.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 import StubPage from "./pages/StubPage.jsx";
 import AdminLayout from "./layouts/AdminLayout.jsx";
-import AdminDeviceTypes from "./pages/AdminDeviceTypes.jsx";
-import AdminRequests from "./pages/AdminRequests.jsx";
-import AdminServicesCreate from "./pages/AdminServiceCreate";
-import AdminServicesEdit from "./pages/AdminServicesEdit.jsx";
-import AdminServices from "./pages/AdminServices.jsx";
+import AdminDeviceTypes from "./pages/admin/AdminDeviceTypes.jsx";
+import AdminRequests from "./pages/admin/AdminRequests.jsx";
+import AdminServiceCreate from "./pages/admin/AdminServiceCreate";
+import AdminServiceEdit from "./pages/admin/AdminServiceEdit.jsx";
+import AdminServices from "./pages/admin/AdminServices.jsx";
 
 
 function App() {
   return (
     <Routes>
-      <Route element={<Layout />}>
+      <Route element={<MainLayout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/services" element={<ServicesPage />} />
         <Route path="/request" element={<StubPage title="Заявка на ремонт" stage={3} />} />
         <Route path="/status" element={<StubPage title="Статус ремонта" stage={4} />} />
-        <Route path="/cart" element={<CartPage />} />
         <Route path="/login" element={<LoginPage />} />
       </Route>
 
@@ -30,8 +28,8 @@ function App() {
         <Route index element={<AdminDashboard />} />
          <Route path="requests" element={<AdminRequests />} />
          <Route path="services" element={<AdminServices />} />
-         <Route path="services/new" element={<AdminServicesCreate />} />
-         <Route path="services/:id/edit" element={<AdminServicesEdit />} />
+         <Route path="services/new" element={<AdminServiceCreate />} />
+         <Route path="services/:id/edit" element={<AdminServiceEdit />} />
          <Route path="devices" element={<AdminDeviceTypes />} />
       </Route>
       </Routes>

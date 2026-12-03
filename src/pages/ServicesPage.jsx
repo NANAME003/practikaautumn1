@@ -6,6 +6,8 @@ import ServiceGrid from "../components/Catalog/ServiceGrid.jsx";
 import CatalogToolbar from "../components/Catalog/CatalogToolbar.jsx";
 import useServices from "../hooks/useServices.jsx";
 import useDeviceTypes from "../hooks/useDeviceTypes.jsx";
+import Alert from "../components/ui/Alert.jsx";
+import Loading from "../components/ui/Loading.jsx";
 
 const PRICE_LIMIT = 10000;
 
@@ -49,11 +51,9 @@ function ServicesPage() {
       <p className="text-sm text-gray-500">Каталог</p>
       <h1 className="text-2xl font-bold sm:text-3xl">Услуги сервисного центра</h1>
 
-      {(loading || typesLoading) && <p className="mt-6 text-gray-500">Загрузка...</p>}
+      {(loading || typesLoading) && <Loading className="mt-6" />}
       {(error || typesError) && (
-        <p className="mt-6 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-          Не удалось загрузить услуги: {error || typesError}
-        </p>
+        <Alert className="mt-6">Не удалось загрузить услуги. {error || typesError}</Alert>
       )}
 
       {!loading && !typesLoading && !error && !typesError && (

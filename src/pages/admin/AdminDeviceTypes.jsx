@@ -1,20 +1,19 @@
-import { useEffect, useState } from "react";
-import {Plus} from "lucide-react";
-import AdminPageHeader from "../components/Admin/AdminPageHeader";
-import DeviceTypesTable from "../components/Admin/DeviceTypesTable";
-import DeviceTypeForm from "../components/Admin/DeviceTypeForm";
-import { deviceTypesApi } from "../api/deviceTypes";
+import { useState } from "react";
+import { Plus } from "lucide-react";
+import AdminPageHeader from "../../components/Admin/common/AdminPageHeader";
+import DeviceTypesTable from "../../components/Admin/deviceTypes/DeviceTypesTable";
+import DeviceTypeForm from "../../components/Admin/deviceTypes/DeviceTypeForm";
+import Alert from "../../components/ui/Alert.jsx";
+import Loading from "../../components/ui/Loading.jsx";
+import useDeviceTypes from "../../hooks/useDeviceTypes.jsx";
+import { deviceTypesApi } from "../../api/deviceTypes";
 
 function AdminDeviceTypes() {
-    const [items, setItems] = useState([]);
+    // Загрузка — через общий хук; items и setItems — те же данные под старыми именами
+    const { deviceTypes: items, setDeviceTypes: setItems, loading, error: loadError } = useDeviceTypes();
     const [editing, setEditing] = useState(null);
-    const [error,setError] = useState("");
-
-    useEffect(() => {
-        deviceTypesApi.getAll()
-        .then((data) => setItems(data))
-        .catch(() => setError("Не удалось загрузить виды техники."));
-    },[]);
+    // Ошибки удаления и сохранения
+    const [error, setError] = useState("");
 
     function handleAdd() {
         setEditing({ id: "",name:"", text:""});
@@ -64,7 +63,9 @@ function AdminDeviceTypes() {
                 onSave={handleSave}
                 onCancel={() => setEditing(null)} />
             )}
-            {error && <p className="mb-4 text-sm text-red-600">{error}</p>}
+            {loading && <Loading className="mb-4" />}
+            {loadError && <Alert className="mb-4">Не удалось загрузить виды техники. {loadError}</Alert>}
+            {error && <Alert className="mb-4">{error}</Alert>}
             <p className=" mb-4 text-sm text-gray-500"> Всего: {items.length}</p>
             <DeviceTypesTable items={items}  onEdit={handleEdit} onDelete={handleDelete} />
         </section>

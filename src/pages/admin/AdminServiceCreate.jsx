@@ -1,9 +1,10 @@
 import { useState} from "react";
 import {Link} from "react-router";
-import AdminPageHeader from "../components/Admin/AdminPageHeader";
-import ServiceForm from "../components/Admin/ServiceForm";
-import useDeviceTypes from "../hooks/useDeviceTypes";
-import {servicesApi} from "../api/services.js";
+import AdminPageHeader from "../../components/Admin/common/AdminPageHeader";
+import ServiceForm from "../../components/Admin/services/ServiceForm";
+import useDeviceTypes from "../../hooks/useDeviceTypes";
+import { servicesApi } from "../../api/services.js";
+import Alert from "../../components/ui/Alert.jsx";
 
 
 function AdminServiceCreate() {
@@ -40,11 +41,7 @@ function AdminServiceCreate() {
                     </Link>
                 </div>
             )}
-            {error && (
-                <p className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-                    {error} Запущен ли сервер
-                </p>
-            )}
+            {error && <Alert className="mb-4">{error}</Alert>}
             <ServiceForm key={formKey} deviceTypes={deviceTypes} onSubmit={handleSubmit} saving={saving} />
         </section>
     );

@@ -1,13 +1,16 @@
 import { useState } from "react";
-import AdminPageHeader from "../components/Admin/AdminPageHeader";
-import RequestsTable from "../components/Admin/RequestsTable";
-import RequestDetails from "../components/Admin/RequestDetails";
-import STATUSES from "../data/requestStatuses";
-import useRequests from "../hooks/useRequests";
-import useServices from "../hooks/useServices";
-import useDeviceTypes from "../hooks/useDeviceTypes";
-import RequestsFilters from "../components/Admin/RequestsFilters";
-import { requestsApi } from "../api/requests.js";
+import AdminPageHeader from "../../components/Admin/common/AdminPageHeader";
+import RequestsTable from "../../components/Admin/requests/RequestsTable";
+import RequestDetails from "../../components/Admin/requests/RequestDetails";
+import STATUSES from "../../data/requestStatuses";
+import useRequests from "../../hooks/useRequests";
+import useServices from "../../hooks/useServices";
+import useDeviceTypes from "../../hooks/useDeviceTypes";
+import RequestsFilters from "../../components/Admin/requests/RequestsFilters";
+import { requestsApi } from "../../api/requests.js";
+import Alert from "../../components/ui/Alert.jsx";
+import Loading from "../../components/ui/Loading.jsx";
+import { findById } from "../../utils/lookup.js";
 
 
 
@@ -65,7 +68,7 @@ function AdminRequests() {
     }
 
     function getPrice(request) {
-        const service = services.find((s) => s.id === request.serviceId);
+        const service = findById(services, request.serviceId);
         return service ? service.price : 0;
     }
 
@@ -97,17 +100,15 @@ function AdminRequests() {
         return b.createdAt.localeCompare(a.createdAt) || b.id.localeCompare(a.id);
     });
     
-    const selected = requests.find((r) => r.id === selectedId);
+    const selected = findById(requests, selectedId);
 
     return (
         <section>
             <AdminPageHeader label="Управление" title="Заказы" />
 
-            {loading && <p className="text-gray-500">Загрузка...</p>}
+            {loading && <Loading />}
             {error && (
-                <p className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-                    Не удалось загрузить заказы: {error}. 
-                </p> 
+                <Alert>Не удалось загрузить заказы. {error}</Alert>
             )}
 
             {!loading && !error && (

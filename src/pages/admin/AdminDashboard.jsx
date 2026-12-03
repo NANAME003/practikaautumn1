@@ -1,14 +1,18 @@
 import {ClipboardList, Clock, Wrench, CircleCheck, Smartphone,Banknote, Coins, Receipt, Percent,Star} from "lucide-react";
-import AdminPageHeader from "../components/Admin/AdminPageHeader.jsx";
-import StatCard from "../components/Admin/StatCard.jsx";
-import ChartCard from "../components/Admin/ChartCard.jsx";
-import DonutChart from "../components/Admin/DonutChart.jsx";
-import ColumnChart from "../components/Admin/ColumnChart.jsx";
-import BarChart from "../components/Admin/BarChart.jsx";
-import useRequests from "../hooks/useRequests.jsx";
-import useServices from "../hooks/useServices.jsx";
-import useDeviceTypes from "../hooks/useDeviceTypes.jsx";
-import RecentRequests from "../components/Admin/RecentRequests.jsx";
+import AdminPageHeader from "../../components/Admin/common/AdminPageHeader.jsx";
+import StatCard from "../../components/Admin/dashboard/StatCard.jsx";
+import ChartCard from "../../components/Admin/dashboard/ChartCard.jsx";
+import DonutChart from "../../components/Admin/dashboard/DonutChart.jsx";
+import ColumnChart from "../../components/Admin/dashboard/ColumnChart.jsx";
+import BarChart from "../../components/Admin/dashboard/BarChart.jsx";
+import useRequests from "../../hooks/useRequests.jsx";
+import useServices from "../../hooks/useServices.jsx";
+import useDeviceTypes from "../../hooks/useDeviceTypes.jsx";
+import RecentRequests from "../../components/Admin/dashboard/RecentRequests.jsx";
+import Alert from "../../components/ui/Alert.jsx";
+import Loading from "../../components/ui/Loading.jsx";
+import { formatPrice } from "../../utils/format.js";
+import { findById } from "../../utils/lookup.js";
 
 function AdminDashboard() {
     const {requests, loading, error} = useRequests();
@@ -61,7 +65,7 @@ function AdminDashboard() {
     .slice(0,5);
 
     const getRequestPrice = (request) => {
-        const service = services.find((s) => s.id === request.serviceId);
+        const service = findById(services, request.serviceId);
         return service ? service.price : 0;
     };
 
@@ -86,8 +90,8 @@ function AdminDashboard() {
         <section>
             <AdminPageHeader label ="Обзор" title="Dashboard" />
 
-            {loading && <p className="text-gray-500">Загрузка...</p>}
-            {error && <h1 className="text-red-500">Запущен ли сервер ?</h1>}
+            {loading && <Loading />}
+            {error && <Alert>Не удалось загрузить заявки. {error}</Alert>}
             {!loading && !error && (
                 <>
                 <h2 className="mb-3 text-sm font-medium text-gray-500">Заявки</h2>
@@ -102,7 +106,7 @@ function AdminDashboard() {
                 <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
                     <StatCard icon={Wrench} label="Услуг в каталоге" value={services.length} hint="в db.json" />
                     <StatCard icon={Smartphone} label="Видов техники" value={deviceTypes.length} hint="В db.json" />
-                    <StatCard icon={Banknote} label="Средняя цена услуги " value={`${averagePrice.toLocaleString("ru-RU")}₽`} hint ="по всем услугам каталога" />
+                    <StatCard icon={Banknote} label="Средняя цена услуги " value={formatPrice(averagePrice)} hint ="по всем услугам каталога" />
                 </div>
 
                 <h2 className="mb-3 mt-8 text-sm font-medium text-gray-500">Аналитика</h2>
@@ -124,8 +128,8 @@ function AdminDashboard() {
 
                 <h2 className="mb-3 mt-8 text-sm font-medium text-gray-500">Дополнительно</h2>
                 <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                    <StatCard icon={Coins} label="Выручка" value={`${revenue.toLocaleString("ru-RU")} ₽`} hint="по выполненным заявкам" />
-                    <StatCard icon={Receipt} label="Средний чек" value={`${averageCheck.toLocaleString("ru-RU")} ₽`} hint="на одну выполненную заявку" color="bg-sky-50 text-sky-700" />
+                    <StatCard icon={Coins} label="Выручка" value={formatPrice(revenue)} hint="по выполненным заявкам" />
+                    <StatCard icon={Receipt} label="Средний чек" value={formatPrice(averageCheck)} hint="на одну выполненную заявку" color="bg-sky-50 text-sky-700" />
                     <StatCard icon={Percent} label="Выполнено" value={`${donePercent}%`} hint="от всех заявок" />
                     <StatCard icon={Star} label="Популярная услуга" value={popularService.count} hint={popularService.name} color="bg-amber-50 text-amber-700" />
                 </div>

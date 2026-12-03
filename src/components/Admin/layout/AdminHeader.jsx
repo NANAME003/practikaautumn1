@@ -1,7 +1,7 @@
 import {Link,useLocation} from "react-router";
 import {ArrowLeft} from "lucide-react";
-import Brand from "../Header/Brands.jsx";
-import adminMenu from "../../data/adminMenu.js";
+import Brand from "../../Header/Brands.jsx";
+import adminMenu from "../../../data/adminMenu.js";
 
 function AdminHeader () {
     const {pathname} = useLocation();

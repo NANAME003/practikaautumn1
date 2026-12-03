@@ -1,6 +1,6 @@
 import {Outlet} from "react-router";
-import AdminHeader from "../components/Admin/AdminHeader.jsx";
-import AdminSidebar from "../components/Admin/AdminSidebar.jsx";
+import AdminHeader from "../components/Admin/layout/AdminHeader.jsx";
+import AdminSidebar from "../components/Admin/layout/AdminSidebar.jsx";
 
 function AdminLayout() {
     return(

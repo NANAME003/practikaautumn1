@@ -1,4 +1,5 @@
-import StatusBadge from "./StatusBadge";
+import { findById } from "../../../utils/lookup.js";
+import StatusBadge from "../common/StatusBadge";
 
 function RecentRequests({ requests, services, deviceTypes }) {
     if (requests.length === 0) {
@@ -21,8 +22,8 @@ function RecentRequests({ requests, services, deviceTypes }) {
                 </thead>
                 <tbody>
                     {requests.map((request) => {
-                        const service = services.find((s) => s.id === request.serviceId);
-                        const type = deviceTypes.find((t) => t.id === request.deviceType);
+                        const service = findById(services, request.serviceId);
+                        const type = findById(deviceTypes, request.deviceType);
                        
 
                         return (
