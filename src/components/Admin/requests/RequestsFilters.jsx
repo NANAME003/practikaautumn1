@@ -34,7 +34,7 @@ function RequestsFilters({
                 <select 
                 value={deviceType}
                 onChange={(e) => onDeviceTypeChange(e.target.value)}
-                className=" rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm outline-none focus:border-gray-500">
+                className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm outline-none focus:border-gray-500 sm:w-auto">
                 
                 <option value=""> Вся техника</option>
                 {deviceTypes.map((t) => (
@@ -44,7 +44,7 @@ function RequestsFilters({
 
                 <select value={sort} 
                 onChange={(e) => onSortChange(e.target.value)}
-                className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm outline-none focus:border-gray-500">
+                className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm outline-none focus:border-gray-500 sm:w-auto">
                     <option value="date-desc">Сначала новые</option>
                     <option value="date-asc">Сначала старые</option>
                     <option value="price-desc">Сначала дорогие</option>

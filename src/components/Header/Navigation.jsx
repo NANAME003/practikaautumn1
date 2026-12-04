@@ -21,7 +21,7 @@ function Navigation() {
   ];
 
   return (
-    <nav className="flex flex-col md:flex-row gap-6">
+    <nav className="flex flex-col gap-6 lg:flex-row">
       {navigationItems.map((item) => (
         <NavItem key={item.path} label={item.label} path={item.path} />
       ))}

@@ -4,12 +4,12 @@ import RowActions from "./RowActions.jsx";
 function DeviceTypesTable ({items, onEdit, onDelete}) {
     return (
         <div className="overflow-x-auto rounded-2xl border border-gray-200 bg-white">
-            <table className="w-full min-w-[640px] text-left text-sm">
+            <table className="w-full text-left text-sm sm:min-w-[640px]">
                 <thead className="border-b border-gray-200 bg-stone-50 text-xs uppercase tracking-wider text-gray-500">
                     <tr>
                         <th scope="col" className="px-5 py-3 font-medium">Вид техники</th>
-                        <th scope="col" className="px-5 py-3 font-medium">ID</th>
-                        <th scope="col" className="px-5 py-3 font-medium">Описание</th>
+                        <th scope="col" className="hidden px-5 py-3 font-medium sm:table-cell">ID</th>
+                        <th scope="col" className="hidden px-5 py-3 font-medium sm:table-cell">Описание</th>
                         <th scope="col" className="px-5 py-3 text-right font-medium">Действия</th>
                     </tr>
                 </thead>
@@ -24,8 +24,8 @@ function DeviceTypesTable ({items, onEdit, onDelete}) {
                                     <span className="font-medium text-gray-900">{item.name}</span>
                                 </div>
                             </td>
-                            <td className="px-5 py-3 font-mono text-xs text-gray-500">{item.id}</td>
-                            <td className="px-5 py-3 text-gray-500">{item.text}</td>
+                            <td className="hidden px-5 py-3 font-mono text-xs text-gray-500 sm:table-cell">{item.id}</td>
+                            <td className="hidden px-5 py-3 text-gray-500 sm:table-cell">{item.text}</td>
                             <td className="px-5 py-3">
                                 <RowActions 
                                 name={item.name} 

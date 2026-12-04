@@ -13,14 +13,14 @@ function RequestsTable({ requests, services, deviceTypes, selectedId, onSelect})
 
     return(
         <div className="overflow-x-auto rounded-2xl border border-gray-300 bg-white shadow-sm">
-            <table className="w-full min-w-[640px] text-left text-sm">
+            <table className="w-full text-left text-sm sm:min-w-[640px]">
                 <thead className="border-b border-gray-200 bg-stone-50 text-xs uppercase tracking-wider text-gray-500">
                     <tr>
                         <th scope="col" className="px-4 py-3 font-medium">№</th>
                         <th scope="col" className="px-4 py-3 font-medium">Клиент</th>
-                        <th scope="col" className="px-4 py-3 font-medium">Услуга</th>
-                        <th scope="col" className="px-4 py-3 font-medium">Дата</th>
-                        <th scope="col" className="px-4 py-3 text-right font-medium">Сумма</th>
+                        <th scope="col" className="hidden px-4 py-3 font-medium md:table-cell">Услуга</th>
+                        <th scope="col" className="hidden px-4 py-3 font-medium sm:table-cell">Дата</th>
+                        <th scope="col" className="hidden px-4 py-3 text-right font-medium sm:table-cell">Сумма</th>
                         <th scope="col" className="px-4 py-3 font-medium">Статус</th>
                     </tr>
                 </thead>
@@ -37,14 +37,14 @@ function RequestsTable({ requests, services, deviceTypes, selectedId, onSelect})
                                     <p className="font-medium text-gray-900">{request.clientName}</p>
                                     <p className="whitespace-nowrap text-xs text-gray-500">{request.phone}</p>
                                 </td>
-                                <td className="px-4 py-3">
+                                <td className="hidden px-4 py-3 md:table-cell">
                                     <p className="text-gray-900">{service ? service.name : "-"}</p>
                                     <p className="text-xs text-gray-500">{type ? type.name : "-"}</p>
                                 </td>
-                                <td className="whitespace-nowrap px-4 py-3 text-gray-700">
+                                <td className="hidden whitespace-nowrap px-4 py-3 text-gray-700 sm:table-cell">
                                     {new Date(request.createdAt).toLocaleDateString("ru-RU")}
                                 </td>
-                                <td className="whitespace-nowrap px-4 py-3 text-right font-medium text-gray-900">
+                                <td className="hidden whitespace-nowrap px-4 py-3 text-right font-medium text-gray-900 sm:table-cell">
                                     {service ? formatPrice(service.price): "-"}
                                 </td>
                                 <td className="px-4 py-3"><StatusBadge status={request.status} /></td>

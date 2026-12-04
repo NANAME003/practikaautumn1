@@ -4,8 +4,8 @@ import Search from "./Search.jsx";
 
 function HeaderActions() {
   return (
-    <div className="flex items-center gap-4">
-      <Search className="hidden w-64 md:block" />
+    <div className="flex items-center gap-1 sm:gap-4">
+      <Search className="hidden w-64 lg:block" />
       <AccountAction />
       <RequestAction />
       

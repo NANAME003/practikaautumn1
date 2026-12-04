@@ -1,10 +1,20 @@
 import { findById } from "../../../utils/lookup.js";
 import { formatPrice } from "../../../utils/format.js";
+import { useEffect, useRef } from "react";
 import {X, Trash2} from "lucide-react";
 import StatusBadge from "../common/StatusBadge";
 import {ACTIONS} from "../../../data/requestStatuses";
 
 function RequestDetails({request, services, deviceTypes, onClose, onChangeStatus, onDelete,saving, actionError}) {
+    // Хуки — до любого return: React вызывает их в одном и том же порядке при каждом рендере
+    const ref = useRef(null);
+    // На узком экране (< 1280px, пока нет xl-сетки) карточка стоит под таблицей — прокручиваем к ней
+    useEffect(() => {
+        if (request && window.innerWidth < 1280) {
+            ref.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+    }, [request?.id]);
+
     if(!request) {
         return(
             <div className="rounded-2xl border border-dashed border-gray-300 bg-white p-6 text-center text-sm text-gray-500">
@@ -27,7 +37,7 @@ function RequestDetails({request, services, deviceTypes, onClose, onChangeStatus
     ];
 
     return (
-        <div className="rounded-2xl border border-gray-300 bg-white p-5 shadow-sm">
+        <div ref={ref} className="scroll-mt-4 rounded-2xl border border-gray-300 bg-white p-5 shadow-sm">
             <div className="flex items-start justify-between gap-4">
                 <div>
                     <p className="text-sm text-gray-500">Заказ</p>

@@ -9,7 +9,7 @@ function DeviceTypes() {
   return (
     <section className="bg-white">
       <div className="mx-auto max-w-6xl px-6 py-12">
-        <div className="flex items-end justify-between">
+        <div className="flex items-end justify-between gap-4">
           <div>
             <p className="text-xs font-medium uppercase tracking-[0.2em] text-gray-500">
               Что ремонтируем
@@ -18,7 +18,7 @@ function DeviceTypes() {
               Виды техники
             </h2>
           </div>
-          <Link to="/services" className="text-sm text-gray-600 transition-colors hover:text-gray-950">
+          <Link to="/services" className="whitespace-nowrap text-sm text-gray-600 transition-colors hover:text-gray-950">
             Все услуги →
           </Link>
         </div>
